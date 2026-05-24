@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Luxmi Aluminum Hardware Shop</string>
+    <string name="title_activity_main">Luxmi Aluminum Hardware Shop</string>
+    <string name="package_name">com.luxmi.hardware</string>
+    <string name="custom_url_scheme">com.luxmi.hardware</string>
+</resources>
