@@ -733,10 +733,9 @@ export const Customers: React.FC = () => {
               {/* Temporary Customer details textarea */}
               {isTempCustomer && (
                 <div className="space-y-1 animate-fade-in">
-                  <label className="text-[10px] font-bold text-slate-400 uppercase">{t('tempDetails')} *</label>
+                  <label className="text-[10px] font-bold text-slate-400 uppercase">{t('tempDetails')} ({language === 'hi' ? 'वैकल्पिक' : 'Optional'})</label>
                   <textarea
-                    required={isTempCustomer}
-                    placeholder={language === 'hi' ? "उदा. 'चाय के लिए आया, १ दिन का काम'" : "e.g. Came for tea, 1-day construction layout worker"}
+                    placeholder={language === 'hi' ? "उदा. 'चाय के लिए आया, १ दिन का काम' (वैकल्पिक)" : "e.g. Came for tea, 1-day construction layout worker (Optional)"}
                     value={tempCustomerDetails}
                     onChange={(e) => setTempCustomerDetails(e.target.value)}
                     rows={2}
@@ -768,7 +767,7 @@ export const Customers: React.FC = () => {
       {/* Add Credit (Udhaar) Entry Modal */}
       {isAddCreditOpen && activeCustomer && (
         <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-md flex items-center justify-center p-4 z-50 animate-fade-in">
-          <div className="w-full max-w-lg bg-white dark:bg-slate-900 rounded-3xl overflow-hidden shadow-2xl border border-slate-100 dark:border-slate-800 max-h-[90vh] flex flex-col">
+          <div className="w-full max-w-3xl bg-white dark:bg-slate-900 rounded-3xl overflow-hidden shadow-2xl border border-slate-100 dark:border-slate-800 max-h-[90vh] flex flex-col">
             <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center shrink-0">
               <h3 className="font-black text-sm text-slate-800 dark:text-white uppercase tracking-wider">
                 {t('addCreditEntry')} - {activeCustomer.name}
@@ -792,7 +791,7 @@ export const Customers: React.FC = () => {
                     <option value="">-- Select Product --</option>
                     {products.map(p => (
                       <option key={p.id} value={p.id}>
-                        {p.name} (Qty: {p.stock})
+                        {p.name}
                       </option>
                     ))}
                   </select>
